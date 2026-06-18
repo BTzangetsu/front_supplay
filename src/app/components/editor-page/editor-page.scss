@@ -1,0 +1,69 @@
+.a4-page {
+  width: 794px; /* Base standard pour un rendu net à l'écran, ajustable */
+  height: 1123px; /* Ratio exact du format A4 portrait (1 x √2) */
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  position: relative;
+  box-sizing: border-box;
+  padding: 40px; /* Marges physiques de la feuille */
+  margin: 0 auto 20px auto; /* Centre la page dans l'espace de travail */
+  user-select: none; /* Empêche la sélection de texte globale pendant le drag */
+
+  .grid-container {
+    width: 100%;
+    height: 100%;
+    position: relative; /* Repère (0,0) indispensable pour le placement de nos éléments */
+    background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+    background-size: 20px 20px; /* Grille visuelle de repère */
+  }
+
+  .absolute-element {
+    position: absolute;
+    box-sizing: border-box;
+    cursor: move; /* Curseur en forme de main de déplacement */
+    
+    // TRÈS IMPORTANT : On désactive les transitions. Si laissé à 0.1s, 
+    // le bloc essaie de "rattraper" la souris, ce qui crée des secousses énormes.
+    transition: none; 
+    
+    // Sécurités anti-bugs de drag natifs des navigateurs
+    user-select: none;
+    -webkit-user-drag: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+
+    // Style appliqué dynamiquement via Angular quand l'élément est sélectionné
+    &.selected {
+      outline-color: #007bff;
+    }
+
+    .resize-handle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #007bff;
+      border: 1px solid white;
+      border-radius: 2px;
+      bottom: -5px;
+      right: -5px;
+      cursor: nwse-resize; /* Curseur diagonal double flèche */
+      z-index: 10000; /* Au-dessus du composant métier */
+      
+      &:hover {
+        transform: scale(1.2);
+        background-color: #0056b3;
+      }
+    }
+  }
+
+  /* Boîte de test temporaire (si jamais un élément n'a pas encore son composant métier dédié) */
+  .element-box-test {
+    width: 100%;
+    height: 100%;
+    border: 1px dashed #007bff;
+    background: rgba(0, 123, 255, 0.05);
+    font-size: 12px;
+    padding: 4px;
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,34 @@
+<div class="table-container" [ngStyle]="getStyles()">
+  <table>
+    <thead>
+      <tr>
+        <th *ngFor="let col of element.colonnes">{{ col.libelle }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ligne of element.lignes">
+        <td *ngFor="let col of element.colonnes">
+          
+          <ng-container [ngSwitch]="col.type">
+            <input 
+              *ngSwitchCase="'string'" 
+              type="text" 
+              [value]="ligne[col.cle] || ''" 
+              class="cell-input">
+
+            <input 
+              *ngSwitchCase="'number'" 
+              type="number" 
+              [value]="ligne[col.cle] || 0" 
+              class="cell-input">
+
+            <div *ngSwitchCase="'radio_group'" class="cell-radio-placeholder">
+              <input type="checkbox" [checked]="ligne[col.cle]">
+            </div>
+          </ng-container>
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

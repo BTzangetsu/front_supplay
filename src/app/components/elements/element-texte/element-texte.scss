@@ -1,0 +1,7 @@
+.texte-render {
+  width: 100%;
+  height: 100%;
+  word-wrap: break-word;
+  white-space: pre-wrap; /* Garde les retours à la ligne si l'utilisateur en fait */
+  box-sizing: border-box;
+}

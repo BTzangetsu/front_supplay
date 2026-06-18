@@ -1,0 +1,27 @@
+<div class="radio-group-render" [ngStyle]="getStyles()">
+  
+  <div 
+    *ngFor="let opt of element.options" 
+    class="option-item" 
+    (mousedown)="$event.stopPropagation(); $event.preventDefault();">
+    
+    <input 
+      *ngIf="element.mode === 'uni'"
+      type="radio" 
+      [name]="element.id" 
+      [id]="element.id + '_' + opt.cle"
+      [checked]="isOptionSelected(opt.cle)"
+      (click)="$event.stopPropagation()">
+      
+    <input 
+      *ngIf="element.mode === 'multi'"
+      type="checkbox" 
+      [id]="element.id + '_' + opt.cle"
+      [checked]="isOptionSelected(opt.cle)"
+      (click)="$event.stopPropagation()">
+
+    <label [for]="element.id + '_' + opt.cle" (click)="$event.stopPropagation()">
+      {{ opt.libelle }}
+    </label>
+  </div>
+</div>

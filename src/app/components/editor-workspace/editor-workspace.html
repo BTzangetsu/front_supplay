@@ -1,0 +1,27 @@
+<div class="workspace-container">
+  <aside class="palette">
+    <h3>Éléments</h3>
+    <button (click)="ajouterTexteTest()">+ Ajouter Texte (Test)</button>
+    <button (click)="ajouterRadioGroupTest()">+ Ajouter Groupe de Radios (Test)</button>
+    <button (click)="ajouterTableauTest()">+ Ajouter Tableau (Test)</button>
+    <button (click)="ouvrirSelectionImage()">Ajouter une Image</button>
+    <div class="json-preview">
+      <h4>JSON en temps réel :</h4>
+      <pre>{{ (document$ | async) | json }}</pre>
+    </div>
+  </aside>
+
+  <app-media-sidebar 
+    *ngIf="showMediaSidebar"
+    (close)="showMediaSidebar = false"
+    (selectMedia)="ajouterImageDansDocument($event)">
+  </app-media-sidebar>
+
+
+  <main class="canvas-area">
+    <app-editor-page 
+      *ngFor="let page of (document$ | async)?.pages" 
+      [page]="page">
+    </app-editor-page>
+  </main>
+</div>

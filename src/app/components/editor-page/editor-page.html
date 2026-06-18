@@ -1,0 +1,37 @@
+<div class="a4-page" (mousedown)="onPageClick($event)">
+  
+  <div class="grid-container" #gridContainer>
+    
+    <div 
+      *ngFor="let el of page.elements" 
+      class="absolute-element"
+      [class.selected]="(selectedElementId$ | async) === el.id"
+      [style.left]="getXPercent(el.position.x)"
+      [style.top]="getYPercent(el.position.y)"
+      [style.width]="getWPercent(el.position.w)"
+      [style.height]="getHPercent(el.position.h)"
+      [style.z-index]="el.style.zIndex || 1"
+      (mousedown)="startDrag($event, el)">
+      
+      <app-editor-toolbar 
+        *ngIf="(selectedElementId$ | async) === el.id" 
+        [element]="el">
+      </app-editor-toolbar>
+
+      <div 
+        *ngIf="(selectedElementId$ | async) === el.id"
+        class="resize-handle"
+        (mousedown)="$event.stopPropagation(); $event.preventDefault(); startResize($event, el)">
+      </div>
+
+      <ng-container [ngSwitch]="el.type">
+        <app-element-texte *ngSwitchCase="'texte'" [element]="$any(el)"></app-element-texte>
+        <app-element-radio-group *ngSwitchCase="'radio_group'" [element]="$any(el)"></app-element-radio-group>
+        <app-element-tableau-dynamique *ngSwitchCase="'tableau_dynamique'" [element]="$any(el)"></app-element-tableau-dynamique>
+        <app-element-image *ngSwitchCase="'image'" [element]="$any(el)"></app-element-image>
+      </ng-container>
+
+    </div>
+
+  </div>
+</div>

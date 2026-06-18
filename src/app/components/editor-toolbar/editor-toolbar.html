@@ -1,0 +1,32 @@
+<div class="toolbar-bubble" (mousedown)="$event.stopPropagation()">
+  <span class="badge">{{ element.type }}</span>
+
+  <div class="divider"></div>
+
+  <div *ngIf="element.type !== 'image'" class="font-size-selector">
+    <button class="btn-step" (click)="adjustFontSize(-1)">-</button>
+    <input 
+      type="text" 
+      [value]="fontSize" 
+      (change)="onFontSizeInputChange($event)"
+      (blur)="onFontSizeInputChange($event)">
+    <button class="btn-step" (click)="adjustFontSize(1)">+</button>
+  </div>
+
+  <button (click)="toggleBold()" [class.active]="element.style.bold" title="Gras">
+  <b>B</b>
+  </button>
+
+  <div class="divider"></div>
+
+  <div class="z-index-group">
+    <button title="Mettre au premier plan" (click)="brighter()">⤊</button>
+    <button title="Avancer d'un plan" (click)="up()">▲</button>
+    <button title="Reculer d'un plan" (click)="down()">▼</button>
+    <button title="Mettre à l'arrière-plan" (click)="darker()">⤋</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <button class="btn-delete" (click)="deleteMe($event)">Supprimer</button>
+</div>

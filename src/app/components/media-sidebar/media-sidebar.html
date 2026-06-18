@@ -1,0 +1,22 @@
+<div class="media-sidebar-container">
+  <div class="sidebar-header">
+    <h3>Galerie d'images</h3>
+    <button class="close-btn" (click)="close.emit()">×</button>
+  </div>
+
+  <div class="upload-zone">
+    <label class="upload-label">
+      <span>Importer une image</span>
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" hidden>
+    </label>
+  </div>
+
+  <div class="media-grid">
+    <div 
+        *ngFor="let m of medias$ | async" 
+        class="media-card" 
+        (click)="$event.stopPropagation(); triggerSelect(m)"> <img [src]="m.url" [alt]="m.libelle">
+        <span class="media-title">{{ m.libelle }}</span>
+    </div>
+  </div>
+</div>
